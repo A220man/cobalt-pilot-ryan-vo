@@ -33,7 +33,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const userData = await api.getMe()
       setUser(userData)
-      setAuthToken('')
     } catch {
       setUser(null)
       setAuthToken(null)
