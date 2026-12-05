@@ -290,7 +290,9 @@ class PluginSyncService:
             parts = content.split("---", 2)
             if len(parts) < 3:
                 return {}, content
-            frontmatter = yaml.safe_load(parts[1]) or {}
+            frontmatter = yaml.safe_load(parts[1])
+            if not isinstance(frontmatter, dict):
+                frontmatter = {}
             body = parts[2].strip()
             return frontmatter, body
         except Exception:

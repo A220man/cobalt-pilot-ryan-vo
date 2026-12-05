@@ -1,6 +1,17 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.9.0 — work-in-progress checkpoint
+## 1.9.1 — work-in-progress checkpoint
+### Fixed
+- Fixed `_parse_markdown_frontmatter` robustness: explicitly validate that YAML frontmatter parses to a dict, preventing type errors when frontmatter YAML evaluates to a string or list (valid YAML types not handled by the previous `or {}` idiom).
+
+### Verified
+- All 58 backend tests pass
+- All 41 frontend tests pass
 
 Partial code published for continued development. Known issues: STATUS.md.
 
