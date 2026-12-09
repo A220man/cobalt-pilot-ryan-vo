@@ -154,3 +154,31 @@ async def test_llm_service_get_explanation_logs(test_db: AsyncSession):
         logs = await service.get_explanation_logs(skill_slug="skill1", limit=10)
         assert len(logs) == 1
         assert logs[0].skill_slug == "skill1"
+
+@pytest.mark.asyncio
+async def test_llm_service_generate_explanation_invalid_provider(test_db: AsyncSession):
+    """Test LLM service returns helpful message when LLM provider is invalid."""
+    # Patch get_settings with an invalid provider
+    with patch('app.services.llm_service.get_settings') as mock_get_settings:
+        mock_settings = MagicMock()
+        mock_settings.llm_provider = "invalid-provider"  # Not a valid LLMProvider value
+        mock_settings.llm_model = "gpt-4"
+        mock_settings.llm_base_url = None
+        mock_settings.llm_api_key = None
+        mock_settings.llm_timeout_seconds = 30
+        mock_get_settings.return_value = mock_settings
+        
+        service = LLMService(test_db)
+        request = LLMExplanationRequest(
+            skill_slug="test-skill",
+            plugin_slug="test-plugin",
+            question="How does this work?",
+        )
+        
+        response = await service.generate_explanation(request)
+        
+        # Should return an advisory response with the error message
+        assert response.advisory is True
+        assert "invalid-provider" in response.explanation
+        assert response.provider == "invalid-provider"
+        assert response.model == "gpt-4"
