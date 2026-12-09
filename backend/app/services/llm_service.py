@@ -33,7 +33,16 @@ class LLMService:
 
     async def generate_explanation(self, request: LLMExplanationRequest) -> LLMExplanationResponse:
         """Generate an LLM explanation for a skill."""
-        config = self._get_config()
+        try:
+            config = self._get_config()
+        except ValueError as e:
+            # Return a helpful advisory response if the LLM provider is misconfigured
+            return LLMExplanationResponse(
+                explanation=str(e),
+                provider=self.settings.llm_provider,
+                model=self.settings.llm_model,
+                advisory=True,
+            )
         adapter = create_llm_adapter(config)
 
         if not config.api_key and config.provider != LLMProvider.OLLAMA:
