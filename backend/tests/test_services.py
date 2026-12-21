@@ -176,3 +176,18 @@ name: Test Plugin
     assert frontmatter == {"name": "Test Plugin"}
     # Body is empty after the closing ---
     assert body == ""
+
+@pytest.mark.asyncio
+async def test_plugin_sync_service_parse_frontmatter_empty_yaml():
+    """Test _parse_markdown_frontmatter with empty YAML frontmatter."""
+    service = PluginSyncService(MagicMock())
+
+    # Empty YAML frontmatter between --- markers (yields None from yaml.safe_load)
+    md_empty_yaml = """---
+---
+# Content"""
+    frontmatter, body = service._parse_markdown_frontmatter(md_empty_yaml)
+    # Should return empty frontmatter for None-yaml
+    assert frontmatter == {}
+    # Body is content after the closing ---
+    assert body == "# Content"
