@@ -291,6 +291,8 @@ class PluginSyncService:
             if len(parts) < 3:
                 return {}, content
             frontmatter = yaml.safe_load(parts[1])
+            if frontmatter is None:
+                frontmatter = {}
             if not isinstance(frontmatter, dict):
                 frontmatter = {}
             body = parts[2].strip()
