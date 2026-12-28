@@ -233,6 +233,7 @@ class LLMExplanationLog(Base):
     provider = Column(String, nullable=False)
     model = Column(String, nullable=False)
     question = Column(Text, nullable=True)
+    context = Column(Text, nullable=True)
     response_preview = Column(Text, nullable=True)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 

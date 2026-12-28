@@ -1,6 +1,18 @@
 # Changelog
 
-## 1.12.0 — work-in-progress checkpoint
+## 1.13.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.13.0 — work-in-progress checkpoint
+
+### Fixed
+- LLMExplanationLog now logs the `context` field from explanation requests, completing the audit trail for skill explanation requests.
+
+### Verified
+- All 60 existing backend tests pass.
+- LLM service explanation logging includes context field.
+- No breaking changes to existing APIs or behavior.## 1.12.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
