@@ -64,6 +64,7 @@ class LLMService:
                 provider=config.provider.value,
                 model=config.model,
                 question=request.question,
+                context=request.context,
                 response_preview=response.explanation[:200] if response.explanation else None,
             )
             self.db.add(log_entry)
